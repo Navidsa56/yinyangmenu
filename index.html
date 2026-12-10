@@ -66,7 +66,7 @@ footer{padding:35px 0;color:var(--muted);font-size:11px}.footer-inner{display:fl
 .menu-section .yy,.visit .yy{--fg:var(--altfg);--bg:var(--alt)}
 @media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding:60px 0 35px;gap:0;min-height:0}.hero-art{height:330px;grid-row:1}.vertical{display:none}.section,.menu-section{padding:70px 0}.visit-inner,.section-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.nav{height:64px}.brand span{font-size:16px}.hero-art{height:290px}.category{min-height:100px}.menu-grid{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.nav-cta{display:none}}
-@media(max-width:800px){.menu-grid{grid-template-columns:minmax(0,1fr)}}.category{animation:in .9s var(--ease) both;animation-delay:var(--d,0s)}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:800px){.menu-grid{grid-template-columns:minmax(0,1fr)}}.category{animation:in .9s var(--ease) both;animation-delay:var(--d,0s)}.thumb{width:72px;height:72px;border-radius:14px;object-fit:cover;flex:none;animation:in .9s var(--ease) both;background:color-mix(in srgb,var(--altfg) 8%,transparent)}@media(max-width:520px){.thumb{width:60px;height:60px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -271,24 +271,25 @@ const RAW=`صبحانه
 ساندویچ مرغ|418|نان مخصوص، شنیتسل مرغ، قارچ، سس مخصوص و چیپس خلالی
 ساندویچ هات‌داگ پنیری|298|نان مخصوص، هات‌داگ پنیری، سس دست‌ساز یین یانگ و چیپس خلالی
 ساندویچ ژامبون گوشت|298|نان مخصوص، ژامبون گوشت (سرد)، سس دست‌ساز یین یانگ و چیپس خلالی`;
-const FALLBACK=RAW.trim().split('\n\n').map(b=>{const L=b.trim().split('\n');return{name:L[0],items:L.slice(1).map(l=>{const[n,p,d]=l.split('|');return{n,p:+p,d:d||''}})}});
+const FALLBACK=RAW.trim().split('\n\n').map(b=>{const L=b.trim().split('\n');return{name:L[0],items:L.slice(1).map(l=>{const[n,p,d,i]=l.split('|');return{n,p:+p,d:d||'',i:(i||'').trim()}})}});
 let MENU=[],CATS={};const fa=n=>n.toLocaleString('fa-IR');
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function setData(cs){MENU=[];CATS={};cs.forEach((c,i)=>{const k='c'+i;CATS[k]=c.name;(c.items||[]).forEach(m=>MENU.push({c:k,n:m.n,p:+m.p||0,d:m.d||''}))})}
+function setData(cs){MENU=[];CATS={};cs.forEach((c,i)=>{const k='c'+i;CATS[k]=c.name;(c.items||[]).forEach(m=>MENU.push({c:k,n:m.n,p:+m.p||0,d:m.d||'',i:m.i||''}))})}
+const okImg=u=>typeof u==='string'&&/^(img\/[\w.\-\/]+|https:\/\/[^\s\"'<>]+)$/.test(u)&&!u.includes('..');
 const $=s=>document.querySelector(s);let cur='c0',q='';
 const price=p=>p?`<span class="price">${fa(p*1000)} تومان</span>`:'<span class="price soon">قیمت به‌زودی</span>';
 const cnt=k=>k==='all'?MENU.length:MENU.filter(m=>m.c===k).length;
 function drawCats(){$('#cats').innerHTML=Object.entries(CATS).map(([k,v],i)=>`<a class="category" style="--d:${(i%6)*.06}s" href="#menu" data-c="${k}"><svg class="yy"><use href="#yy"/></svg><span class="num">${fa(i+1)}</span><strong>${esc(v)}</strong><small>${fa(cnt(k))} آیتم ↗</small></a>`).join('')}
 function drawFilters(){$('#filters').innerHTML=[['all','همه'],...Object.entries(CATS)].map(([k,t])=>`<button class="filter${k===cur&&!q?' active':''}" data-f="${k}">${esc(t)}<b>${fa(cnt(k))}</b></button>`).join('')}
 function drawMenu(){const s=q.trim(),list=MENU.filter(m=>s?(m.n+' '+m.d).includes(s):(cur==='all'||m.c===cur)),grouped=s||cur==='all';let h='',last='',i=0;
-list.forEach(m=>{if(grouped&&m.c!==last){last=m.c;h+=`<div class="group">${esc(CATS[m.c])}</div>`}h+=`<div class="menu-item" style="--i:${i++}"><div class="item-info"><strong>${esc(m.n)}</strong>${m.d?`<small>${esc(m.d)}</small>`:''}</div>${price(m.p)}</div>`});
+list.forEach(m=>{if(grouped&&m.c!==last){last=m.c;h+=`<div class="group">${esc(CATS[m.c])}</div>`}h+=`<div class="menu-item" style="--i:${i++}">${okImg(m.i)?`<img class="thumb" loading="lazy" decoding="async" alt="${esc(m.n)}" src="${esc(m.i)}" onerror="this.remove()">`:''}<div class="item-info"><strong>${esc(m.n)}</strong>${m.d?`<small>${esc(m.d)}</small>`:''}</div>${price(m.p)}</div>`});
 $('#menuGrid').innerHTML=h||'<div class="empty">چیزی پیدا نشد.</div>'}
 function setF(k){cur=k;q='';$('#q').value='';drawFilters();drawMenu()}
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setF(b.dataset.f)});
 $('#cats').addEventListener('click',e=>{const a=e.target.closest('[data-c]');if(a)setF(a.dataset.c)});
 $('#q').addEventListener('input',e=>{q=e.target.value;drawFilters();drawMenu()});
 setData(FALLBACK);drawCats();setF('c0');
-fetch('menu.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j&&j.categories&&j.categories.length){setData(j.categories);cur='c0';drawCats();setF('c0')}}).catch(()=>{});
+fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j&&j.categories&&j.categories.length){setData(j.categories);cur='c0';drawCats();setF('c0')}}).catch(e=>console.warn('menu.json لود نشد؛ نسخه پشتیبان نمایش داده شد',e));
 /* تم: سیاه ↔ سفید */
 const root=document.documentElement;
 try{const t=localStorage.getItem('yy-theme');if(t)root.dataset.theme=t}catch(e){}
