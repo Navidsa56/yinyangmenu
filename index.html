@@ -133,6 +133,17 @@ header{background:rgba(9,9,9,.88)}:root[data-theme="light"] header{background:rg
 :root[data-theme="light"] .filter,:root[data-theme="light"] .search{border-color:rgba(245,244,240,.3)}
 .mmedia{background:rgba(245,244,240,.08)}:root[data-theme="light"] .mmedia{background:rgba(9,9,9,.08)}
 }
+.soldout{position:absolute;z-index:3;top:12px;right:12px;background:rgba(0,0,0,.8);color:#fff;border:1px solid rgba(255,255,255,.45);padding:3px 13px 4px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.2px}
+.off .media img{filter:grayscale(1) brightness(.72)}.off .media .price{opacity:.4;text-decoration:line-through}.off .body{opacity:.5}.off:hover{transform:none}
+.mfoot .soldout{position:static;font-size:15px;padding:7px 22px 8px;background:transparent;color:var(--fg);border-color:var(--fg)}
+@media(max-width:700px){.soldout{top:8px;right:8px;font-size:11px;padding:2px 10px 3px}}
+.tag{position:absolute;z-index:3;top:12px;right:12px;padding:3px 13px 4px;border-radius:999px;font-size:12px;font-weight:800}
+.tag.new{background:#fff;color:#000;animation:tagp 2.4s ease-in-out infinite}.tag.hot{background:#000;color:#fff;border:1px solid rgba(255,255,255,.5)}
+@keyframes tagp{50%{transform:scale(1.08)}}
+.mk2 .tag{position:static;display:inline-block;margin-right:10px;vertical-align:middle}.mk2 .tag.new{background:var(--fg);color:var(--bg)}.mk2 .tag.hot{background:transparent;color:var(--fg);border-color:var(--fg)}
+.category.off{border-style:dashed}.category.off strong,.category.off .num,.category.off small{opacity:.45}
+.filter.off{opacity:.5;border-style:dashed}
+@media(max-width:700px){.tag{top:8px;right:8px;font-size:11px;padding:2px 10px 3px}}
 @media(prefers-reduced-motion:reduce){.category,.menu-item{opacity:1!important}.mcard{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -350,17 +361,17 @@ const RAW=`صبحانه
 ساندویچ هات‌داگ پنیری|298|نان مخصوص، هات‌داگ پنیری، سس دست‌ساز یین یانگ و چیپس خلالی
 ساندویچ ژامبون گوشت|298|نان مخصوص، ژامبون گوشت (سرد)، سس دست‌ساز یین یانگ و چیپس خلالی`;
 const FALLBACK=RAW.trim().split('\n\n').map(b=>{const L=b.trim().split('\n');return{name:L[0],items:L.slice(1).map(l=>{const[n,p,d,i]=l.split('|');return{n,p:+p,d:d||'',i:(i||'').trim()}})}});
-let MENU=[],CATS={},SHOWN=[];const fa=n=>n.toLocaleString('fa-IR');
+let MENU=[],CATS={},SHOWN=[],CU={};const TAGS={new:'جدید',hot:'پرفروش'};const tag=m=>TAGS[m.t]?`<span class="tag ${m.t}">${TAGS[m.t]}</span>`:'';const fa=n=>n.toLocaleString('fa-IR');
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function setData(cs){MENU=[];CATS={};cs.forEach((c,i)=>{const k='c'+i;CATS[k]=c.name;(c.items||[]).forEach(m=>MENU.push({c:k,n:m.n,p:+m.p||0,d:m.d||'',i:m.i||''}))})}
+function setData(cs){MENU=[];CATS={};CU={};cs.forEach((c,i)=>{const k='c'+i;CATS[k]=c.name;CU[k]=!!c.u;(c.items||[]).forEach(m=>MENU.push({c:k,n:m.n,p:+m.p||0,d:m.d||'',i:m.i||'',u:!!(m.u||c.u),t:m.t||''}))})}
 const okImg=u=>typeof u==='string'&&/^(img\/[\w.\-\/]+|https:\/\/[^\s\"'<>]+)$/.test(u)&&!u.includes('..');
 const $=s=>document.querySelector(s);let cur='c0',q='';
 const price=p=>p?`<span class="price"><b>${fa(p*1000)}</b><em>تومان</em></span>`:'<span class="price soon">قیمت به‌زودی</span>';
 const cnt=k=>k==='all'?MENU.length:MENU.filter(m=>m.c===k).length;
-function drawCats(){$('#cats').innerHTML=Object.entries(CATS).map(([k,v],i)=>`<a class="category" style="--d:${(i%6)*.06}s" href="#menu" data-c="${k}"><svg class="yy"><use href="#yy"/></svg><span class="num">${fa(i+1)}</span><strong>${esc(v)}</strong><small>${fa(cnt(k))} آیتم ↗</small></a>`).join('');watch('#cats .category')}
-function drawFilters(){$('#filters').innerHTML=[['all','همه'],...Object.entries(CATS)].map(([k,t])=>`<button class="filter${k===cur&&!q?' active':''}" data-f="${k}">${esc(t)}<b>${fa(cnt(k))}</b></button>`).join('')}
+function drawCats(){$('#cats').innerHTML=Object.entries(CATS).map(([k,v],i)=>`<a class="category${CU[k]?' off':''}" style="--d:${(i%6)*.06}s" href="#menu" data-c="${k}"><svg class="yy"><use href="#yy"/></svg><span class="num">${fa(i+1)}</span><strong>${esc(v)}</strong><small>${CU[k]?'ناموجود':fa(cnt(k))+' آیتم ↗'}</small></a>`).join('');watch('#cats .category')}
+function drawFilters(){$('#filters').innerHTML=[['all','همه'],...Object.entries(CATS)].map(([k,t])=>`<button class="filter${k===cur&&!q?' active':''}${CU[k]?' off':''}" data-f="${k}">${esc(t)}<b>${fa(cnt(k))}</b></button>`).join('')}
 function drawMenu(){const s=q.trim(),list=MENU.filter(m=>s?(m.n+' '+m.d).includes(s):(cur==='all'||m.c===cur)),grouped=s||cur==='all';let h='',last='',i=0;
-SHOWN=list;list.forEach((m,k)=>{if(grouped&&m.c!==last){last=m.c;h+=`<div class="group">${esc(CATS[m.c])}</div>`}const ph=okImg(m.i);h+=`<div class="menu-item${ph?' has':''}" style="--i:${i++}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(m.n)}"><div class="media"><svg class="yy ph-yy" aria-hidden="true"><use href="#yy"/></svg>${ph?`<img loading="lazy" decoding="async" alt="${esc(m.n)}" src="${esc(m.i)}" onerror="this.closest('.menu-item').classList.remove('has');this.remove()">`:''}${price(m.p)}</div><div class="body"><strong>${esc(m.n)}</strong>${m.d?`<small>${esc(m.d)}</small>`:''}</div></div>`});
+SHOWN=list;list.forEach((m,k)=>{if(grouped&&m.c!==last){last=m.c;h+=`<div class="group">${esc(CATS[m.c])}</div>`}const ph=okImg(m.i);h+=`<div class="menu-item${ph?' has':''}${m.u?' off':''}" style="--i:${i++}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(m.n)}"><div class="media"><svg class="yy ph-yy" aria-hidden="true"><use href="#yy"/></svg>${m.u?'<span class="soldout">ناموجود</span>':tag(m)}${ph?`<img loading="lazy" decoding="async" alt="${esc(m.n)}" src="${esc(m.i)}" onerror="this.closest('.menu-item').classList.remove('has');this.remove()">`:''}${price(m.p)}</div><div class="body"><strong>${esc(m.n)}</strong>${m.d?`<small>${esc(m.d)}</small>`:''}</div></div>`});
 $('#menuGrid').innerHTML=h||'<div class="empty">چیزی پیدا نشد.</div>';watch('#menuGrid .menu-item')}
 function setF(k){cur=k;q='';$('#q').value='';drawFilters();drawMenu()}
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setF(b.dataset.f)});
@@ -374,7 +385,7 @@ fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promis
 const mdl=$('#mdl');let mi=-1,lastF=null;
 function fillM(k){const m=SHOWN[k];if(!m)return;mi=k;
  $('#mm').innerHTML='<svg class="yy ph-yy" aria-hidden="true"><use href="#yy"/></svg>'+(okImg(m.i)?`<img alt="${esc(m.n)}" src="${esc(m.i)}" onerror="this.remove()">`:'');
- $('#mk').textContent=CATS[m.c]||'';$('#mt').textContent=m.n;$('#md').textContent=m.d||'';$('#md').hidden=!m.d;$('#mp').innerHTML=price(m.p);
+ $('#mk').innerHTML=esc(CATS[m.c]||'')+(m.u?'':tag(m));$('#mt').textContent=m.n;$('#md').textContent=m.d||'';$('#md').hidden=!m.d;$('#mp').innerHTML=m.u?'<span class="soldout">ناموجود</span>':price(m.p);
  $('#mprev').hidden=k<=0;$('#mnext').hidden=k>=SHOWN.length-1}
 function openM(k){if(!SHOWN[k])return;lastF=document.activeElement;fillM(k);mdl.hidden=false;void mdl.offsetWidth;mdl.classList.add('on');root.classList.add('lock');try{history.pushState({yy:1},'')}catch(e){}$('#mclose').focus({preventScroll:true})}
 function hideM(){if(mdl.hidden)return;mdl.classList.remove('on');root.classList.remove('lock');setTimeout(()=>{if(!mdl.classList.contains('on'))mdl.hidden=true},380);if(lastF&&lastF.focus)lastF.focus({preventScroll:true})}
