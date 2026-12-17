@@ -21,6 +21,7 @@ label{display:block}.lbl{display:block;font-size:.85rem;color:var(--mut);margin-
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:grid;place-items:end center}.panel{width:min(1040px,100%);max-height:96vh;overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:26px 26px 0 0;animation:up .45s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}
 .ph-head,.ph-foot{position:sticky;z-index:2;background:var(--pan);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}.ph-head{top:0;border-bottom:1px solid var(--line)}.ph-head b{font-size:1.2rem}.ph-foot{bottom:0;border-top:1px solid var(--line);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .x{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:1rem}.x:hover{background:var(--fg);color:#000}
+.themebar{margin-top:22px;padding:18px 22px;border:1px solid var(--line);border-radius:20px;background:var(--pan);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.themebar .sw em{font-size:1.05rem;color:var(--fg)}.themebar small{color:var(--mut)}.themebar .sw input:checked+span{background:#1d4a2a;border-color:var(--ok)}.themebar .sw input:checked+span:after{background:var(--ok)}
 #q{margin-top:22px;border-radius:999px;padding-inline:22px}
 details.cat{margin-top:16px;border:1px solid var(--line);border-radius:22px;background:var(--pan);overflow:hidden}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;font-size:1.15rem}summary::-webkit-details-marker{display:none}summary b{font-weight:800}summary:after{content:"＋";font-size:1.3rem;opacity:.6;margin-right:auto;padding-right:14px}details[open]>summary:after{content:"－"}
 .catrow{display:flex;gap:12px;padding:0 22px 14px;align-items:center}.catav{padding:6px 22px 18px;border-bottom:1px solid var(--line)}.catoff>summary b:after{content:" · ناموجود";color:var(--err);font-weight:400;font-size:.8rem}.catoff .item{opacity:.55}
@@ -57,6 +58,7 @@ details.cat{margin-top:16px;border:1px solid var(--line);border-radius:22px;back
 <button class="btn solid" id="go">اتصال و دریافت منو</button></div>
 </section>
 <section id="ed" hidden>
+<div class="themebar"><label class="sw"><input type="checkbox" id="xm"><span></span><em>🎄 تم کریسمس روی سایت</em></label><small>بعد از زدن «ثبت و انتشار» روی سایت اعمال می‌شه.</small></div>
 <input id="q" type="search" placeholder="🔍 جستجو در همه آیتم‌ها…" autocomplete="off">
 <div id="list"></div>
 <button class="btn wide" id="addcat">＋ دسته جدید</button>
@@ -107,7 +109,7 @@ async function load(){
  $('#go').disabled=false;$('#go').textContent='اتصال و دریافت منو';
 }
 const open=new Set([0]);
-function showUI(){$('#conn').hidden=true;$('#ed').hidden=false;$('#bar').hidden=false;$('#out').hidden=false;q='';render();setDirty(false);msg('متصل شد ✓','ok')}
+function showUI(){$('#conn').hidden=true;$('#ed').hidden=false;$('#bar').hidden=false;$('#out').hidden=false;q='';$('#xm').checked=!!D.xmas;render();setDirty(false);msg('متصل شد ✓','ok')}
 
 
 /* ---------- لیست دسته‌ها و آیتم‌ها (ویرایش مستقیم) ---------- */
@@ -171,6 +173,7 @@ $('#file').addEventListener('change',async e=>{const file=e.target.files[0];e.ta
 
 /* ---------- ثبت ---------- */
 async function save(){
+ D.xmas=!!D.xmas;
  D.categories.forEach(c=>{c.name=(c.name||'').trim();if(!c.u)delete c.u;c.items=c.items.filter(m=>(m.n||'').trim()).map(m=>({n:m.n.trim(),p:+m.p||0,d:(m.d||'').trim(),i:m.i||undefined,f:m.i&&m.f?m.f:undefined,u:m.u?true:undefined,t:m.t||undefined}))});
  D.categories=D.categories.filter(c=>c.name);D.updated=new Date().toISOString().slice(0,10);render();
  $('#save').disabled=true;msg('در حال ثبت…');
@@ -182,6 +185,7 @@ async function save(){
   sha=(await r.json()).content.sha;setDirty(false);msg('ثبت شد ✓ تا حدود ۱ تا ۲ دقیقه دیگر در سایت دیده می‌شود.','ok')
  }catch(e){setDirty(true);msg(typeof e==='string'?e:'ثبت نشد؛ اینترنت را بررسی کن.','err')}
 }
+$('#xm').addEventListener('change',e=>{D.xmas=e.target.checked;setDirty(true)});
 $('#save').onclick=save;$('#go').onclick=load;
 $('#out').onclick=()=>{if(dirty&&!confirm('تغییرات ثبت‌نشده از بین می‌رود. خارج می‌شوی؟'))return;try{localStorage.removeItem('yy-admin')}catch(e){}location.reload()};
 </script></body></html>
