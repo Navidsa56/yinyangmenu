@@ -878,5 +878,6 @@
    ]
   }
  ],
- "xmas": true
+ "xmas": false,
+ "yalda": true
 }
