@@ -170,11 +170,23 @@ html:not(.xmas) .xmonly{display:none!important}
 .snow i:after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(110,140,190,.35),0 0 6px rgba(255,255,255,.9);animation:sway var(--sw,4s) ease-in-out infinite alternate}
 @keyframes fall{to{transform:translateY(calc(100vh + 30px))}}@keyframes sway{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
 @media(max-width:520px){.lights{padding:0 8px}}
+html:not(.yalda) .yonly{display:none!important}
+.yalda{--xred:#b3123c}
+.yalda .ln:nth-child(2) i{background:var(--xred);color:#fff}
+.yalda .bar{background:var(--xred)}.yalda .section-head.in h2:after{background:var(--xred);width:72px}
+.yalda .glow{background:radial-gradient(circle,rgba(179,18,60,.32),transparent 64%)}
+.yalda .lights i:nth-child(4n+1){--c:#e0213f}.yalda .lights i:nth-child(4n+2){--c:#ff6b81}.yalda .lights i:nth-child(4n+3){--c:#ffb347}.yalda .lights i:nth-child(4n){--c:#3ddc84}
+.snow.seeds i:after{background:radial-gradient(circle at 35% 30%,#ff8a99,#c1121f 60%,#7d0a14);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;box-shadow:0 0 7px rgba(193,18,31,.75)}
+.fruit{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.anar{width:25%;left:58%;top:6%;transform:rotate(14deg);animation:fpop .9s .6s cubic-bezier(.2,1.4,.4,1) both,bob 4.2s 1.6s ease-in-out infinite}
+.melon{width:34%;left:6%;top:62%;transform:rotate(-16deg);animation:fpop2 .9s .8s cubic-bezier(.2,1.4,.4,1) both,bob2 4.8s 1.8s ease-in-out infinite}
+@keyframes fpop{from{opacity:0;transform:rotate(60deg) scale(.3)}}@keyframes fpop2{from{opacity:0;transform:rotate(-60deg) scale(.3)}}
+@keyframes bob{50%{transform:rotate(14deg) translateY(-7px)}}@keyframes bob2{50%{transform:rotate(-16deg) translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.snow,.lights i{display:none}}
 @media(prefers-reduced-motion:reduce){.category,.menu-item{opacity:1!important}.mcard{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
-<script>try{if(localStorage.getItem('yy-xmas')==='1')document.documentElement.classList.add('xmas')}catch(e){}</script></head>
+<script>try{var t=localStorage.getItem('yy-fest');if(t==='xmas'||t==='yalda')document.documentElement.classList.add(t)}catch(e){}</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="yy" viewBox="-51 -51 102 102" class="yy"><circle class="o" r="50"/><path class="f" d="M0-50A50 50 0 0 1 0 50Z"/><circle class="f" cy="-25" r="25"/><circle class="b" cy="25" r="25"/><circle class="b" cy="-25" r="7"/><circle class="f" cy="25" r="7"/></symbol><filter id="rough" x="-10%" y="-25%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="bar" id="bar"></div>
@@ -185,8 +197,8 @@ html:not(.xmas) .xmonly{display:none!important}
 </div></header>
 <main id="top">
 <section class="wrap hero" id="about">
-<div class="hero-art" id="art"><div class="glow"></div><div class="ring r1"></div><div class="ring r2"></div><div class="mk"><svg class="mark yy"><use href="#yy"/></svg></div><svg class="hat xmonly" viewBox="0 0 100 80" aria-hidden="true"><path d="M8 66C14 34 42 8 80 14C70 30 76 50 94 66Z" fill="#d4262c"/><path d="M30 40C44 30 58 24 74 22C70 32 71 44 80 56C60 50 44 46 30 40Z" fill="#a8171c" opacity=".5"/><rect x="2" y="60" width="96" height="19" rx="9.5" fill="#fff"/><circle cx="82" cy="14" r="9.5" fill="#fff"/></svg></div>
-<div class="hero-copy"><div class="xm-greet xmonly">🎄 کریسمس و سال نو مبارک ❄️</div><div class="eyebrow">GAME CAFE · COFFEE · FOOD</div><h1><span class="ln"><i>YIN</i></span><span class="ln"><i>YANG</i></span></h1><p>هر طعمی، بخشی از یک تعادل است. به دنیای یین یانگ خوش اومدی؛ جایی برای مکث، مزه کردن و ساختن لحظه‌های خوب.</p><div class="hero-actions"><a class="btn solid" href="#menu">دیدن منو</a><a class="btn" href="#contact">ارتباط با ما</a></div></div>
+<div class="hero-art" id="art"><div class="glow"></div><div class="ring r1"></div><div class="ring r2"></div><div class="mk"><svg class="mark yy"><use href="#yy"/></svg></div><svg class="hat xmonly" viewBox="0 0 100 80" aria-hidden="true"><path d="M8 66C14 34 42 8 80 14C70 30 76 50 94 66Z" fill="#d4262c"/><path d="M30 40C44 30 58 24 74 22C70 32 71 44 80 56C60 50 44 46 30 40Z" fill="#a8171c" opacity=".5"/><rect x="2" y="60" width="96" height="19" rx="9.5" fill="#fff"/><circle cx="82" cy="14" r="9.5" fill="#fff"/></svg><svg class="fruit anar yonly" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ag" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff5468"/><stop offset=".55" stop-color="#c1121f"/><stop offset="1" stop-color="#7d0a14"/></radialGradient></defs><path d="M50 26C74 26 91 44 89 65C87 83 69 94 50 94C31 94 13 83 11 65C9 44 26 26 50 26Z" fill="url(#ag)"/><path d="M37 30L41 13L48 25L50 9L54 25L61 13L63 30Z" fill="#8f0e18"/><ellipse cx="34" cy="48" rx="9" ry="14" fill="#fff" opacity=".22" transform="rotate(-25 34 48)"/></svg><svg class="fruit melon yonly" viewBox="0 0 100 60" aria-hidden="true"><path d="M4 8A46 46 0 0 0 96 8Z" fill="#2e9e4f"/><path d="M8 8A42 42 0 0 0 92 8Z" fill="#f4f1d0"/><path d="M11 8A39 39 0 0 0 89 8Z" fill="#e63950"/><g fill="#1b1b1b"><ellipse cx="30" cy="20" rx="2.2" ry="3.6" transform="rotate(-20 30 20)"/><ellipse cx="50" cy="28" rx="2.2" ry="3.6"/><ellipse cx="70" cy="20" rx="2.2" ry="3.6" transform="rotate(20 70 20)"/><ellipse cx="40" cy="14" rx="2" ry="3.2"/><ellipse cx="60" cy="14" rx="2" ry="3.2"/></g></svg></div>
+<div class="hero-copy"><div class="xm-greet xmonly">🎄 کریسمس و سال نو مبارک ❄️</div><div class="xm-greet yonly">🍉 شب یلدا مبارک ✨</div><div class="eyebrow">GAME CAFE · COFFEE · FOOD</div><h1><span class="ln"><i>YIN</i></span><span class="ln"><i>YANG</i></span></h1><p>هر طعمی، بخشی از یک تعادل است. به دنیای یین یانگ خوش اومدی؛ جایی برای مکث، مزه کردن و ساختن لحظه‌های خوب.</p><div class="hero-actions"><a class="btn solid" href="#menu">دیدن منو</a><a class="btn" href="#contact">ارتباط با ما</a></div></div>
 <a class="scrollhint" href="#categories" aria-label="ادامه"><span></span></a>
 </section>
 <div class="marquee"><div class="track"><span>YIN YANG COFFEE</span>✦<span>FIND YOUR BALANCE</span>✦<span>GOOD COFFEE, GOOD MOOD</span>✦<span>YIN YANG COFFEE</span>✦<span>FIND YOUR BALANCE</span>✦<span>GOOD COFFEE, GOOD MOOD</span>✦<span>YIN YANG COFFEE</span>✦<span>FIND YOUR BALANCE</span>✦<span>GOOD COFFEE, GOOD MOOD</span>✦<span>YIN YANG COFFEE</span>✦<span>FIND YOUR BALANCE</span>✦<span>GOOD COFFEE, GOOD MOOD</span>✦</div></div>
@@ -407,7 +419,7 @@ $('#menuGrid').addEventListener('click',e=>{const c=e.target.closest('.menu-item
 $('#menuGrid').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.menu-item');if(c){e.preventDefault();openM(+c.dataset.k)}}});
 $('#q').addEventListener('input',e=>{q=e.target.value;drawFilters();drawMenu()});
 setData(FALLBACK);drawCats();setF('c0');
-fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j)setXmas(!!j.xmas);if(j&&j.categories&&j.categories.length){FAST=true;setData(j.categories);cur='c0';drawCats();setF('c0');FAST=false}}).catch(e=>console.warn('menu.json لود نشد؛ نسخه پشتیبان نمایش داده شد',e));
+fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j)setTheme(j.yalda?'yalda':j.xmas?'xmas':'');if(j&&j.categories&&j.categories.length){FAST=true;setData(j.categories);cur='c0';drawCats();setF('c0');FAST=false}}).catch(e=>console.warn('menu.json لود نشد؛ نسخه پشتیبان نمایش داده شد',e));
 /* کارت بزرگ آیتم */
 const mdl=$('#mdl');let mi=-1,lastF=null;
 function fillM(k){const m=SHOWN[k];if(!m)return;mi=k;
@@ -424,16 +436,17 @@ $('#mclose').onclick=closeM;$('#mprev').onclick=()=>step(-1);$('#mnext').onclick
 addEventListener('keydown',e=>{if(!mdl.classList.contains('on'))return;if(e.key==='Escape')closeM();else if(e.key==='ArrowLeft')step(1);else if(e.key==='ArrowRight')step(-1)});
 let tx=0;mdl.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX},{passive:true});
 mdl.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)step(d<0?1:-1)},{passive:true});
-/* تم کریسمس (از پنل مدیریت خاموش/روشن می‌شه) */
-function setXmas(on){on=!!on;document.documentElement.classList.toggle('xmas',on);try{localStorage.setItem('yy-xmas',on?'1':'0')}catch(e){}
- const eb=document.querySelector('.hero .eyebrow');if(eb){if(!eb.dataset.o)eb.dataset.o=eb.textContent;eb.textContent=on?'MERRY CHRISTMAS':eb.dataset.o}
- let sn=document.getElementById('snow');
- if(!on){if(sn)sn.remove()}else if(!sn){sn=document.createElement('div');sn.id='snow';sn.className='snow';sn.setAttribute('aria-hidden','true');const n=innerWidth<600?22:38;let h='';
-  for(let i=0;i<n;i++){const z=3+Math.random()*5;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s;--sw:${(3+Math.random()*3).toFixed(1)}s;opacity:${(.5+Math.random()*.5).toFixed(2)}"></i>`}
-  sn.innerHTML=h;document.body.appendChild(sn)}
- let lg=document.getElementById('lights');
- if(!on){if(lg)lg.remove()}else if(!lg){lg=document.createElement('div');lg.id='lights';lg.className='lights';lg.setAttribute('aria-hidden','true');const n=Math.max(9,Math.round(innerWidth/46));let h='';for(let i=0;i<n;i++)h+=`<i style="--k:${i}"></i>`;lg.innerHTML=h;document.getElementById('hd').appendChild(lg)}}
-setXmas(document.documentElement.classList.contains('xmas'));
+/* تم‌های مناسبتی: کریسمس و یلدا (از پنل مدیریت خاموش/روشن می‌شن) */
+function setTheme(t){t=(t==='xmas'||t==='yalda')?t:'';const h=document.documentElement;h.classList.toggle('xmas',t==='xmas');h.classList.toggle('yalda',t==='yalda');try{localStorage.setItem('yy-fest',t)}catch(e){}
+ const eb=document.querySelector('.hero .eyebrow');if(eb){if(!eb.dataset.o)eb.dataset.o=eb.textContent;eb.textContent=t==='xmas'?'MERRY CHRISTMAS':t==='yalda'?'YALDA NIGHT':eb.dataset.o}
+ let sn=document.getElementById('snow'),lg=document.getElementById('lights');
+ if(sn&&sn.dataset.t!==t){sn.remove();sn=null}if(lg&&lg.dataset.t!==t){lg.remove();lg=null}
+ if(!t)return;
+ if(!sn){sn=document.createElement('div');sn.id='snow';sn.dataset.t=t;sn.className='snow'+(t==='yalda'?' seeds':'');sn.setAttribute('aria-hidden','true');const n=innerWidth<600?22:38;let x='';
+  for(let i=0;i<n;i++){const z=3+Math.random()*5;x+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s;--sw:${(3+Math.random()*3).toFixed(1)}s;opacity:${(.5+Math.random()*.5).toFixed(2)}"></i>`}
+  sn.innerHTML=x;document.body.appendChild(sn)}
+ if(!lg){lg=document.createElement('div');lg.id='lights';lg.dataset.t=t;lg.className='lights';lg.setAttribute('aria-hidden','true');const n=Math.max(9,Math.round(innerWidth/46));let x='';for(let i=0;i<n;i++)x+=`<i style="--k:${i}"></i>`;lg.innerHTML=x;document.getElementById('hd').appendChild(lg)}}
+setTheme(document.documentElement.classList.contains('yalda')?'yalda':document.documentElement.classList.contains('xmas')?'xmas':'');
 /* تم: سیاه ↔ سفید */
 const root=document.documentElement;
 try{const t=localStorage.getItem('yy-theme');if(t)root.dataset.theme=t}catch(e){}
