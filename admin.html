@@ -211,6 +211,7 @@ $('#file').addEventListener('change',async e=>{const file=e.target.files[0];e.ta
 
 /* ---------- ثبت ---------- */
 async function save(){
+ D.xmas=!!D.xmas;
  D.categories.forEach(c=>{c.name=(c.name||'').trim();if(!c.u)delete c.u;c.items=c.items.filter(m=>(m.n||'').trim()).map(m=>({n:m.n.trim(),p:+m.p||0,d:(m.d||'').trim(),i:m.i||undefined,f:m.i&&m.f?m.f:undefined,u:m.u?true:undefined,t:m.t||undefined}))});
  D.categories=D.categories.filter(c=>c.name);D.updated=new Date().toISOString().slice(0,10);render();
  $('#save').disabled=true;msg('در حال ثبت…');
