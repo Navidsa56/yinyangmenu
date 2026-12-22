@@ -83,7 +83,29 @@ summary:after{content:"＋";display:grid;place-items:center;width:36px;height:36
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="1" height="1" style="position:absolute;top:0;right:0;width:1px;height:1px;overflow:hidden;pointer-events:none" aria-hidden="true"><symbol id="yy" viewBox="-51 -51 102 102" class="yy"><circle class="o" r="50"/><path class="f" d="M0-50A50 50 0 0 1 0 50Z"/><circle class="f" cy="-25" r="25"/><circle class="b" cy="25" r="25"/><circle class="b" cy="-25" r="7"/><circle class="f" cy="25" r="7"/></symbol><filter id="rough" x="-10%" y="-25%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<style>.yy .o{fill:var(--yb,#efeee9);stroke:var(--yf,#111);stroke-width:1.5px;vector-effect:non-scaling-stroke}.yy .f{fill:var(--yf,#111)}.yy .b{fill:var(--yb,#efeee9)}.pbig .yy{--yf:#f5f4f0;--yb:#090909}</style>
+<style>.yy .o{fill:var(--yb,#efeee9);stroke:var(--yf,#111);stroke-width:1.5px;vector-effect:non-scaling-stroke}.yy .f{fill:var(--yf,#111)}.yy .b{fill:var(--yb,#efeee9)}.pbig .yy{--yf:#f5f4f0;--yb:#090909}
+/* ===== فشرده‌تر + ترتیب دسته‌ها ===== */
+html{font-size:15px}
+input,select,textarea{min-height:42px;padding:8px 12px;border-radius:12px}textarea{min-height:76px}
+.btn{min-height:44px;padding:6px 20px}.btn.sm{min-height:38px;padding:4px 14px;font-size:.85rem}
+.x{width:38px;height:38px;flex:none}.x.del{color:var(--err)}
+.top .wrap{min-height:56px}.card{padding:20px;border-radius:22px}.xcard{padding:10px 14px;margin-top:12px;border-radius:18px}.ycard{margin-top:8px}
+#q{margin-top:12px}.ordrow{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}.ordrow .mut{font-size:.8rem}
+details.cat{margin-top:10px;border-radius:20px}summary{padding:12px 16px;font-size:1rem}
+.catrow{padding:0 16px 10px;gap:8px}.catav{margin:0 16px 10px;padding:8px 12px;border-radius:14px}
+.items{gap:10px;padding:2px 12px 12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.item{padding:10px;gap:10px;border-radius:16px}.ph{width:72px;height:72px;border-radius:14px}.fs{gap:6px}.r2{gap:6px}.r2 .pr{width:96px;flex:none;text-align:center}
+.opts{gap:8px;flex-wrap:nowrap}.opts select{min-width:0;flex:1;min-height:38px;padding:4px 10px;font-size:.85rem}.opts .sw em{font-size:.8rem}.opts .x{width:36px;height:36px}
+.addrow{padding:2px 12px 12px}
+.ord{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--pan2);margin-top:8px}.ord b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ord .hd{cursor:grab;font-size:1.3rem;padding:4px 8px;touch-action:none;user-select:none;opacity:.7}.ord.drag{border-color:var(--fg);background:#262623;box-shadow:0 10px 30px -10px #000;position:relative;z-index:2}.ord.off b{opacity:.5}.ord .x:disabled{opacity:.25;cursor:default}
+@media(max-width:520px){.ph{width:64px;height:64px}.card{padding:16px}.items{padding:2px 10px 10px}.item{gap:8px;padding:8px}}
+
+/* جلوگیری از بیرون‌زدگی کارت‌ها */
+input,select,textarea{min-width:0;max-width:100%}
+.items>*,.item,.fs{min-width:0;max-width:100%}
+.r2 input[data-f=n]{flex:1;min-width:0}
+.opts{flex-wrap:wrap;row-gap:6px}.opts select{flex:1 1 90px;min-width:90px}
+</style>
 <header class="top"><div class="wrap"><b>☯ پنل مدیریت منو</b><button class="btn" id="out" hidden>خروج</button></div></header>
 <main class="wrap">
 <section class="card" id="conn">
@@ -98,6 +120,7 @@ summary:after{content:"＋";display:grid;place-items:center;width:36px;height:36
 <label class="sw xcard"><input type="checkbox" id="xm"><span></span><em><b>تم کریسمس سایت</b><small>برف ریز و چراغ‌های آویز روی منو. بعد از زدن «ثبت و انتشار» تو سایت روشن یا خاموش می‌شه.</small></em></label>
 <label class="sw xcard ycard"><input type="checkbox" id="ym"><span></span><em><b>تم شب یلدا سایت</b><small>انار، هندوانه و دانه‌های انار روی منو. با تم کریسمس هم‌زمان روشن نمی‌شه؛ روشن کردن یکی، اون یکی رو خاموش می‌کنه.</small></em></label>
 <input id="q" type="search" placeholder="🔍 جستجو در همه آیتم‌ها…" autocomplete="off">
+<div class="ordrow"><button class="btn sm" id="ordbtn">↕ ترتیب دسته‌ها</button><span class="mut">ترتیب منوی اصلی و سوایپ بین تب‌ها</span></div>
 <div id="list"></div>
 <button class="btn wide" id="addcat">＋ دسته جدید</button>
 </section>
@@ -113,6 +136,11 @@ summary:after{content:"＋";display:grid;place-items:center;width:36px;height:36
 <div class="prow"><button class="btn" id="pick">📷 انتخاب / تغییر عکس</button><button class="btn ghost" id="rmimg">حذف عکس</button></div><small id="pst"></small>
 </div></div>
 <div class="ph-foot"><button class="btn solid wide" id="sok">تأیید</button></div>
+</div></div>
+<div class="sheet" id="ordsheet" hidden><div class="panel">
+<div class="ph-head"><b>ترتیب دسته‌ها</b><button class="x" id="oclose" aria-label="بستن">✕</button></div>
+<div class="grid2"><div><p class="mut">دسته‌ها رو با دستگیره ⠿ بکش یا با فلش‌ها جابه‌جا کن. همین ترتیب توی منوی اصلی و سوایپ بین تب‌ها اعمال می‌شه (بعد از «ثبت و انتشار»).</p><div id="ordlist"></div></div></div>
+<div class="ph-foot"><button class="btn solid wide" id="ook">تأیید</button></div>
 </div></div>
 <input type="file" id="file" accept="image/*" hidden>
 
@@ -153,7 +181,7 @@ $('#ym').addEventListener('change',e=>{D.yalda=e.target.checked;if(D.yalda){D.xm
 
 
 /* ---------- لیست دسته‌ها و آیتم‌ها (ویرایش مستقیم) ---------- */
-const itemHTML=(m,ci,i)=>`<div class="item${m.u?' off':''}" data-c="${ci}" data-i="${i}"><div class="ph">${m.i?`<img src="${esc(imgSrc(m.i))}" style="object-position:${fpos(m)}" alt="">`:'<span>＋<br>عکس</span>'}<button class="phb" data-act="pick" aria-label="انتخاب عکس"></button>${m.i?'<button class="rm" data-act="rmimg" aria-label="حذف عکس">✕</button>':''}</div><div class="fs"><input data-f="n" value="${esc(m.n)}" placeholder="نام آیتم"><div class="r2"><input data-f="p" type="number" inputmode="numeric" min="0" value="${m.p||''}" placeholder="قیمت (هزار تومان)"><button class="x" data-act="del" aria-label="حذف آیتم">✕</button></div><input data-f="d" value="${esc(m.d)}" placeholder="توضیحات (اختیاری)"><div class="opts"><label class="sw"><input type="checkbox" data-f="u"${m.u?' checked':''}><span></span><em>ناموجود</em></label><select data-f="t" aria-label="برچسب"><option value="">بدون برچسب</option><option value="new"${m.t==='new'?' selected':''}>برچسب: جدید</option><option value="hot"${m.t==='hot'?' selected':''}>برچسب: پرفروش</option></select></div><button class="btn sm" data-act="prev">👁 پیش‌نمایش در سایت</button></div></div>`;
+const itemHTML=(m,ci,i)=>`<div class="item${m.u?' off':''}" data-c="${ci}" data-i="${i}"><div class="ph">${m.i?`<img src="${esc(imgSrc(m.i))}" style="object-position:${fpos(m)}" alt="">`:'<span>＋<br>عکس</span>'}<button class="phb" data-act="pick" aria-label="انتخاب عکس"></button>${m.i?'<button class="rm" data-act="rmimg" aria-label="حذف عکس">✕</button>':''}</div><div class="fs"><div class="r2"><input data-f="n" value="${esc(m.n)}" placeholder="نام آیتم"><input class="pr" data-f="p" type="number" inputmode="numeric" min="0" value="${m.p||''}" placeholder="قیمت"></div><input data-f="d" value="${esc(m.d)}" placeholder="توضیحات (اختیاری)"><div class="opts"><label class="sw"><input type="checkbox" data-f="u"${m.u?' checked':''}><span></span><em>ناموجود</em></label><select data-f="t" aria-label="برچسب"><option value="">بدون برچسب</option><option value="new"${m.t==='new'?' selected':''}>جدید</option><option value="hot"${m.t==='hot'?' selected':''}>پرفروش</option></select><button class="x" data-act="prev" title="پیش‌نمایش در سایت" aria-label="پیش‌نمایش">👁</button><button class="x del" data-act="del" title="حذف آیتم" aria-label="حذف آیتم">✕</button></div></div></div>`;
 function render(){$('#list').innerHTML=D.categories.map((c,ci)=>`<details class="cat${c.u?' catoff':''}" data-d="${ci}"${open.has(ci)?' open':''}><summary><b class="cname">${esc(c.name)||'(بدون نام)'}</b><span class="mut">${fa(c.items.length)} آیتم</span></summary><div class="catrow"><input data-cn="${ci}" value="${esc(c.name)}" placeholder="نام دسته"><button class="btn danger sm" data-act="delcat">حذف دسته</button></div><label class="sw catav"><input type="checkbox" data-cu="${ci}"${c.u?' checked':''}><span></span><em>کل این دسته ناموجود (همه آیتم‌هاش در سایت ناموجود می‌شن)</em></label><div class="items">${c.items.map((m,i)=>itemHTML(m,ci,i)).join('')}</div><div class="addrow"><button class="btn solid" data-act="add">＋ آیتم جدید</button></div></details>`).join('');applySearch()}
 function applySearch(){const s=q.trim().toLowerCase();document.querySelectorAll('#list details').forEach((d,ci)=>{let any=false;d.querySelectorAll('.item').forEach(el=>{const m=D.categories[ci].items[+el.dataset.i],hit=!s||((m.n||'')+' '+(m.d||'')).toLowerCase().includes(s);el.hidden=!hit;if(hit)any=true});d.hidden=!!s&&!any;if(s&&any)d.open=true})}
 $('#q').addEventListener('input',e=>{q=e.target.value;applySearch()});
@@ -210,6 +238,20 @@ $('#file').addEventListener('change',async e=>{const file=e.target.files[0];e.ta
   if(!r.ok)throw(r.status===401||r.status===403)?'توکن اجازه نوشتن ندارد.':'آپلود ناموفق بود ('+r.status+')';
   PREV[path]=URL.createObjectURL(b);m.i=path;m.f='';setDirty(true);say(dlg?'عکس آپلود شد ✓ حالا کادرش رو تنظیم کن.':'عکس آپلود شد ✓ برای دیدن در سایت، دکمه «پیش‌نمایش» رو بزن و بعد ثبت کن.');if(dlg&&E===m)renderPv();else render()}
  catch(err){say(typeof err==='string'?err:'عکس خوانده نشد؛ فرمت دیگری امتحان کن.')}});
+
+/* ---------- ترتیب دسته‌ها ---------- */
+function renderOrd(){$('#ordlist').innerHTML=D.categories.map((c,i)=>`<div class="ord${c.u?' off':''}" data-i="${i}"><span class="hd" aria-label="بکش">⠿</span><b>${esc(c.name)||'(بدون نام)'}</b><span class="mut">${fa(c.items.length)}</span><button class="x" data-m="-1"${i===0?' disabled':''} aria-label="بالا">↑</button><button class="x" data-m="1"${i===D.categories.length-1?' disabled':''} aria-label="پایین">↓</button></div>`).join('')}
+function commitOrd(o){D.categories=o.map(i=>D.categories[i]);open.clear();open.add(0);renderOrd();render();setDirty(true)}
+$('#ordbtn').onclick=()=>{renderOrd();$('#ordsheet').hidden=false;document.documentElement.classList.add('lock')};
+const closeOrd=()=>{$('#ordsheet').hidden=true;document.documentElement.classList.remove('lock')};
+$('#oclose').onclick=$('#ook').onclick=closeOrd;$('#ordsheet').addEventListener('click',e=>{if(e.target.id==='ordsheet')closeOrd()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ordsheet').hidden)closeOrd()});
+$('#ordlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const i=+b.closest('.ord').dataset.i,j=i+ +b.dataset.m;if(j<0||j>=D.categories.length)return;const o=D.categories.map((_,k)=>k);[o[i],o[j]]=[o[j],o[i]];commitOrd(o)});
+let og=null;
+$('#ordlist').addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;og=h.closest('.ord');og.classList.add('drag');try{h.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+$('#ordlist').addEventListener('pointermove',e=>{if(!og)return;const L=$('#ordlist');for(const r of L.children){if(r===og)continue;const b=r.getBoundingClientRect();if(e.clientY>b.top&&e.clientY<b.bottom){L.insertBefore(og,e.clientY<b.top+b.height/2?r:r.nextSibling);break}}});
+const endDrag=()=>{if(!og)return;og.classList.remove('drag');og=null;const o=[...$('#ordlist').children].map(r=>+r.dataset.i);if(o.some((v,k)=>v!==k))commitOrd(o);else renderOrd()};
+['pointerup','pointercancel'].forEach(t=>$('#ordlist').addEventListener(t,endDrag));
 
 /* ---------- ثبت ---------- */
 async function save(){
