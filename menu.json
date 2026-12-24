@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-24",
  "categories": [
   {
    "name": "آیتم های یلدایی",
@@ -25,19 +25,22 @@
      "n": "رولت رِدوِلوِت",
      "p": 198,
      "d": "",
-     "i": "img/mxwzkqjllus.jpg"
+     "i": "img/mxwzkqjllus.jpg",
+     "u": true
     },
     {
      "n": "رولت شکلاتی",
      "p": 198,
      "d": "",
-     "i": "img/mxwzl90sz5h.jpg"
+     "i": "img/mxwzl90sz5h.jpg",
+     "u": true
     },
     {
      "n": "رولت وانیلی",
      "p": 198,
      "d": "",
-     "i": "img/mxwzlkvohhn.jpg"
+     "i": "img/mxwzlkvohhn.jpg",
+     "u": true
     },
     {
      "n": "کوکی",
@@ -49,7 +52,8 @@
      "n": "چیز کیک انار",
      "p": 168,
      "d": "",
-     "i": "img/mxwzmbb8mds.jpg"
+     "i": "img/mxwzmbb8mds.jpg",
+     "u": true
     },
     {
      "n": "مینی چیز کیک",
